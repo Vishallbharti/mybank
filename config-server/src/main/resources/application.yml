@@ -1,0 +1,59 @@
+server:
+  port: 8888
+
+spring:
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/Vishallbharti/banking-config-repo
+#          username: vishal210198p@gmail.com
+#          password: Vishal@2198
+#          clone-on-start: true
+#          default-label: main
+
+
+
+#server:
+#  port: 8888
+#
+#spring:
+#  application:
+#    name: config-server
+#  cloud:
+#    config:
+#      server:
+#        git:
+#          # Use one of the credential options below. Do NOT commit secrets to VCS.
+#          # OPTION A (recommended for private repos): SSH - add your public key to GitHub
+#          # uri: git@github.com:Vishallbharti/banking-config-repo.git
+#          # privateKey: ${SPRING_CLOUD_CONFIG_SERVER_GIT_PRIVATE_KEY:}
+#          # passphrase: ${SPRING_CLOUD_CONFIG_SERVER_GIT_PRIVATE_KEY_PASSPHRASE:}
+#
+#          # OPTION B: HTTPS with environment variables (username/password)
+#          uri: https://github.com/Vishallbharti/banking-config-repo
+#          username: ${SPRING_CLOUD_CONFIG_SERVER_GIT_USERNAME:}
+#          password: ${SPRING_CLOUD_CONFIG_SERVER_GIT_PASSWORD:}
+#
+#          default-label: main
+#          clone-on-start: true
+#  security:
+#    user:
+#      name: ${APP_BASIC_AUTH_USERNAME:vishal}
+#      password: ${APP_BASIC_AUTH_PASSWORD:changeme}
+#
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+# Examples (do NOT commit credentials):
+# 1) Set environment variables before starting the app (PowerShell example):
+#    $env:SPRING_CLOUD_CONFIG_SERVER_GIT_USERNAME = 'your-username';
+#    $env:SPRING_CLOUD_CONFIG_SERVER_GIT_PASSWORD = 'your-password';
+#    java -jar target/config-server-1.0.0.jar
+# 2) Using a GitHub Personal Access Token (PAT) as password: set SPRING_CLOUD_CONFIG_SERVER_GIT_USERNAME to your GitHub username and
+#    SPRING_CLOUD_CONFIG_SERVER_GIT_PASSWORD to the PAT.
+# 3) SSH (recommended): set SPRING_CLOUD_CONFIG_SERVER_GIT_PRIVATE_KEY to the content of your private key and
+#    SPRING_CLOUD_CONFIG_SERVER_GIT_PRIVATE_KEY_PASSPHRASE if it is encrypted.
